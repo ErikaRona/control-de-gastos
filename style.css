@@ -1,0 +1,303 @@
+/* =====================
+   Estilos personalizados
+   ===================== */
+
+:root {
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  /* Rosa principal */
+  --primary: #ff4d8d; /* rosa vivo */
+  --border: #e5e7eb;
+
+  /* Colores por categoría */
+  --cat-alimentacion: #ff6b6b;
+  --cat-transporte: #4dabf7;
+  --cat-entretenimiento: #845ef7;
+  --cat-salud: #51cf66;
+  --cat-educacion: #f59f00;
+  --cat-servicios: #20c997;
+  --cat-otros: #94a3b8;
+}
+
+/* Modo oscuro */
+[data-theme="dark"] {
+  --bg: #0b1220;
+  --card: #111a2d; /* tarjetas un poco más claras que el fondo */
+  --text: #ffffff; /* texto principal más claro */
+  --muted: #e2e8f0; /* texto secundario más claro */
+  --primary: #ff80ab; /* rosa claro en oscuro */
+  --border: #475569; /* borde más notorio */
+
+  --cat-alimentacion: #ff8787;
+  --cat-transporte: #74c0fc;
+  --cat-entretenimiento: #b197fc;
+  --cat-salud: #69db7c;
+  --cat-educacion: #ffd43b;
+  --cat-servicios: #63e6be;
+  --cat-otros: #cbd5e1;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+header, footer {
+  background: transparent;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+  border-radius: 14px;
+}
+
+[data-theme="dark"] .card {
+  background: var(--card);
+  border-color: var(--border);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+}
+
+/* Forzar contraste de texto atenuado en ambos temas */
+.text-muted { color: var(--muted) !important; }
+
+.table {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.table thead th {
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-weight: 700;
+}
+[data-theme="dark"] .table thead th { background-color: #0e1729; }
+
+.table tbody tr + tr {
+  border-top: 1px solid var(--border);
+}
+
+/* Mejoras de contraste específicas en modo oscuro */
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+  background-color: #111827;
+  color: var(--text);
+  border-color: var(--border);
+  box-shadow: inset 0 0 0 1px rgba(148,163,184,0.2);
+}
+[data-theme="dark"] .form-select option {
+  background-color: #111827;
+  color: var(--text);
+}
+[data-theme="dark"] .form-label { color: var(--text); }
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+  background-color: #111827;
+  color: var(--text);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 .25rem color-mix(in srgb, var(--primary) 35%, transparent);
+}
+[data-theme="dark"] .input-group-text {
+  background-color: #111827;
+  color: var(--muted);
+  border-color: var(--border);
+}
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+[data-theme="dark"] .table-hover tbody tr:hover {
+  background-color: rgba(148,163,184,0.08);
+}
+[data-theme="dark"] .table > :not(caption) > * > * {
+  background-color: #0f172a; /* celdas oscuras */
+  color: var(--text);
+  border-color: var(--border);
+}
+[data-theme="dark"] .table th,
+[data-theme="dark"] .table td {
+  color: #f8fafc !important; /* texto de celdas y cabeceras más claro */
+  font-size: .95rem;
+}
+[data-theme="dark"] .table-hover tbody tr:hover > * {
+  background-color: rgba(148,163,184,0.06);
+}
+[data-theme="dark"] .table tbody tr + tr {
+  border-top: 1px solid #475569; /* separadores más notorios */
+}
+[data-theme="dark"] .table thead th {
+  border-bottom: 2px solid #64748b; /* borde de encabezado más grueso */
+  font-weight: 700;
+}
+[data-theme="dark"] .table tbody td { font-weight: 500; }
+[data-theme="dark"] .table tbody tr:nth-child(odd) > * { background-color: #0e1629; }
+[data-theme="dark"] .table tbody tr:nth-child(even) > * { background-color: #101a2f; }
+[data-theme="dark"] .stat-card {
+  background: var(--card);
+  border-color: var(--border);
+}
+[data-theme="dark"] .stat-icon { background: color-mix(in srgb, var(--primary) 22%, transparent); color: var(--primary); }
+
+/* Títulos y encabezados visibles en oscuro */
+[data-theme="dark"] h1,
+[data-theme="dark"] h5,
+[data-theme="dark"] .card-title {
+  color: var(--text) !important;
+}
+
+/* Etiquetas del gráfico más claras en oscuro */
+[data-theme="dark"] .chart-bar .label { color: var(--text); }
+
+/* Progreso visible en oscuro */
+[data-theme="dark"] .progress { background-color: #1f2937; }
+
+/* Tarjetas de estadísticas */
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--primary) 18%, transparent);
+  color: var(--primary);
+}
+
+.stat-content h6 {
+  margin: 0;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.stat-content h3 {
+  margin: 2px 0 0;
+  font-weight: 700;
+}
+
+/* Píldoras de categoría */
+.badge-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: .8rem;
+  color: #fff;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.06);
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.cat-alimentacion { background: var(--cat-alimentacion); }
+.cat-transporte { background: var(--cat-transporte); }
+.cat-entretenimiento { background: var(--cat-entretenimiento); }
+.cat-salud { background: var(--cat-salud); }
+.cat-educacion { background: var(--cat-educacion); }
+.cat-servicios { background: var(--cat-servicios); }
+.cat-otros { background: var(--cat-otros); }
+
+/* Contenedor del gráfico (barras responsivas) */
+#chartContainer {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+  align-items: end;
+  min-height: 160px;
+}
+
+.chart-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart-bar .bar {
+  width: 100%;
+  min-width: 20px;
+  border-radius: 10px 10px 4px 4px;
+  background: color-mix(in srgb, var(--border) 80%, transparent); /* barra base más visible */
+  height: 140px; /* altura explícita para que el ::after escale correctamente */
+  position: relative;
+  overflow: hidden;
+}
+
+.chart-bar .bar::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--h, 0%);
+  background: var(--c, var(--primary));
+  border-radius: 10px 10px 4px 4px;
+  transition: height .4s ease;
+}
+
+.chart-bar .label {
+  font-size: .75rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+  .chart-bar .bar { height: 110px; }
+}
+
+/* Botón de tema */
+#themeToggle {
+  border-radius: 999px;
+}
+
+/* Estado de restante en negativo */
+.restante-negativo { color: #ef4444; font-weight: 700; }
+
+/* Inputs válidos/invalidos personalizados */
+.is-valid { border-color: #22c55e !important; }
+.is-invalid { border-color: #ef4444 !important; }
+
+/* Acciones */
+.action-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+}
+[data-theme="dark"] .action-btn { color: #cbd5e1; opacity: .9; }
+.action-btn:hover { color: var(--primary); opacity: 1; }
+
+/* Botones principales en ambos temas con rosa */
+.btn-primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+.btn-primary:hover { background-color: color-mix(in srgb, var(--primary) 85%, #000 15%); border-color: color-mix(in srgb, var(--primary) 85%, #000 15%); }
+[data-theme="dark"] .btn-outline-secondary {
+  color: #e2e8f0;
+  border-color: #64748b;
+}
+[data-theme="dark"] .btn-outline-secondary:hover {
+  background-color: #1f2937;
+  color: #ffffff;
+}
+
+/* Espaciado general */
+.container-fluid header h1 { font-weight: 800; }
+.container-fluid header p { color: var(--muted); }
